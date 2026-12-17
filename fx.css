@@ -1,0 +1,40 @@
+/* INSAF visual layer - remove the fx.css and fx.js lines in index.html to undo */
+#fxc{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body:before,body:after{content:"";position:fixed;width:55vmax;height:55vmax;border-radius:50%;z-index:-2;pointer-events:none;filter:blur(90px);opacity:.28;animation:drift 18s ease-in-out infinite alternate}
+body:before{background:#1F9C86;top:-22vmax;right:-15vmax}
+body:after{background:#D9A94E;bottom:-28vmax;left:-18vmax;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-9vw,11vh) scale(1.2)}}
+#login{background:transparent}
+.lnav{background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(14px)}
+.lbox,.card{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px)}
+.brand,aside .br{cursor:pointer;user-select:none}
+.brandmark{animation:bob 3.5s ease-in-out infinite;transition:background .4s,scale .25s}
+.brand:hover .brandmark,.br:hover .brandmark{scale:1.12;background:#1F806F}
+.brandmark.spin{animation:spin .8s ease}
+@keyframes bob{50%{translate:0 -5px}}
+@keyframes spin{to{rotate:360deg;background:#C58E2E}}
+.lhero h1 span:first-child{background:linear-gradient(90deg,var(--accent),#C5973F,var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.hero-art{min-height:150px;transition:transform .15s}
+.seal{position:relative}
+.seal:before{content:"";position:absolute;inset:-11px;border:2px dashed rgba(233,189,90,.6);border-radius:50%;animation:turn 14s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.tilt{transition:transform .15s,box-shadow .2s}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,#fff5,transparent);transform:skewX(-20deg);transition:left .5s}
+.btn:hover:after{left:130%}
+aside{background:linear-gradient(170deg,var(--side),#155049,var(--side));background-size:100% 300%;animation:flow 14s ease-in-out infinite alternate}
+@keyframes flow{to{background-position:0 100%}}
+.banner{position:relative;overflow:hidden;border-radius:22px;padding:24px;margin-bottom:18px;color:#F5F2EA;background:linear-gradient(120deg,#102C36,#1F6F62,#8A6A2C,#102C36);background-size:300% 100%;animation:pan 14s ease-in-out infinite alternate}
+.banner:after{content:"⚖";position:absolute;right:24px;top:50%;translate:0 -50%;font-size:76px;opacity:.22;animation:bob 4s ease-in-out infinite}
+.banner h3{margin:0;color:#fff;font-size:22px}.banner p{margin:4px 0 14px;max-width:75%;opacity:.85}
+.banner .btns{position:relative;z-index:1}.banner .btn{background:#E9BD5A;color:#102C36}
+@keyframes pan{to{background-position:100% 0}}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--muted)}
+.chart i{width:100%;max-width:40px;border-radius:8px 8px 3px 3px;background:linear-gradient(#38A18D,#C5A46D);transform-origin:bottom;animation:grow 1s both}
+@keyframes grow{from{transform:scaleY(0)}}
+.sc td:last-child{width:55%}
+.meter{display:block;height:8px;border-radius:8px;background:linear-gradient(90deg,#38A18D,#C5A46D);transform-origin:left;animation:fill 1s both}
+@keyframes fill{from{transform:scaleX(0)}}
+[dir=rtl] .banner:after{right:auto;left:24px}[dir=rtl] .meter{transform-origin:right}
