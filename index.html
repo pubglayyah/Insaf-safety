@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INSAF – Intelligent & Secure FIR System</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<script>if(localStorage.getItem("theme")==="dark")document.body.classList.add("dark")</script>
+
+<div id="login">
+ <div class="topbar"><span data-i="top1">A citizen-focused digital complaint and FIR assistance portal</span><span data-i="top2">Trust • Protection • Justice</span></div>
+ <nav class="lnav"><div class="brand"><span class="brandmark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 41 9v13c0 10.7-6.8 18.4-17 23C13.8 40.4 7 32.7 7 22V9L24 3Z" fill="currentColor"/><path d="m15.5 23.5 5.5 5.3 11.8-12" fill="none" stroke="#E9BD5A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>INSAF<small data-i="sub">Intelligent & Secure FIR System</small></span></div>
+  <div style="display:flex;gap:8px"><button class="iconbtn" onclick="toggleDark()" title="Day / Night">🌓</button><button class="lang" onclick="setLang()">اردو</button></div></nav>
+ <div class="lhero"><div>
+  <div class="eyebrow" data-i="eye">Safe • Private • Bilingual</div>
+  <h1><span data-i="h1a">Report safely.</span> <span style="color:var(--text)" data-i="h1b">Track with trust.</span></h1>
+  <p class="lead" data-i="lead">File a complaint, follow your FIR and get guidance — private, secure and available in English and Urdu.</p>
+  <div class="trust"><span data-i="t1">✓ Secure login</span><span data-i="t2">✓ Women & Child priority</span><span data-i="t3">✓ Track every step</span></div>
+  <div class="hero-art"><div class="seal">⚖</div><div><b data-i="ha">Justice, made accessible</b><span class="s" data-i="hb">One portal for citizens, police and admin.</span></div></div>
+ </div>
+ <div class="lbox">
+ <h2 data-i="signin">Secure Sign In</h2><p class="sub" data-i="signsub">Use your email and password. Your role is detected automatically.</p>
+ <div id="sgf" style="display:none"><label data-i="name">Full name</label><input id="nm" autocomplete="name"></div>
+ <label data-i="email">Email ID</label><input id="em" type="email" autocomplete="username">
+ <label data-i="pass">Password</label><input id="pw" type="password" autocomplete="current-password">
+ <button class="btn" style="width:100%" id="lbtn" onclick="doAuth()" data-i="login">Login</button>
+ <p style="margin:14px 0 0;text-align:center"><a href="#" id="swt" onclick="swAuth();return false" >New citizen? Create account</a></p>
+ <p id="lmsg" style="color:var(--red);margin:8px 0 0"></p>
+<p style="text-align:center;margin:8px 0 0"><a href="#" onclick="toggleContact();return false" data-i="contact" >Contact us</a></p>
+ <div id="cbox" style="display:none;margin-top:10px"><input id="c_n" placeholder="Name / نام"><input id="c_e" type="email" placeholder="Email / ای میل"><textarea id="c_m" rows="3" placeholder="Message / پیغام"></textarea><button class="btn" style="width:100%" onclick="sendContact()" data-i="send">Send</button></div>
+
+</div></div></div>
+
+<div id="app"><aside id="nav"></aside><div class="main"><div class="top"><input id="srch" placeholder="Search FIR No, Complaint ID, CNIC, Name, Mobile, Email" onkeydown="if(event.key==='Enter')doSearch()"><button class="btn" onclick="doSearch()">Search</button></div><div id="pg"></div></div></div>
+<div id="modal" onclick="if(event.target===this)this.style.display='none'"><div id="mc"></div></div>
+<div id="pa"></div><div id="toast"></div>
+<button class="btn" id="askb" onclick="toggleAsk()">✦ Ask</button>
+<div id="askp"><div class="hd" style="padding:11px 14px;font-weight:700">Ask INSAF Help</div><div id="askm"></div>
+ <div style="padding:8px;display:flex;gap:6px"><input id="aski" style="margin:0" placeholder="Type your question" onkeydown="if(event.key==='Enter')ask()"><button class="btn s" onclick="ask()">Send</button></div></div>
+
+<script src="config.js"></script>
+<script src="urdu.js"></script>
+<script src="app.js"></script>
+</body></html>
